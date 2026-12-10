@@ -49,11 +49,17 @@ agent, should read it before changing `Model/`, `Scheme/` or `Statements/`.
 ```sh
 lake exe cache get    # Mathlib's prebuilt files
 lake build            # every proof
+lake comparator       # sandboxed statement, axiom, and kernel check against Challenge.lean (needs bwrap)
 ```
 
 The build also runs `AxiomsCheck.lean` (the theorems, and every module `leanSphincs.lean` imports, use only
 `propext`, `Classical.choice` and `Quot.sound`), `StatementsCheck.lean` (the statements and the definitions they
 are stated with are the ones written there) and the known answers of `Tests/`.
+
+`Challenge.lean` (configured by `comparator.json`) states all headline theorems using only `Model/` and
+`Scheme/Spec.lean`, with no `Proof/` imports. Running `lake comparator` (or `lake comparator --paranoid` to also run
+the bundled external kernels) independently verifies in a `bwrap` sandbox that `leanSphincs` proves those exact
+statements using only `[propext, Quot.sound, Classical.choice]`.
 
 `python3 scripts/certificates.py regen` regenerates every certificate file in `Proof/Certificates/H30/`
 (`B30` at 33,981,680 signatures, `B20` at 130,687 signatures including its tail heavy cover) and
